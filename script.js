@@ -97,7 +97,7 @@ function renderItem() {
   revealedCount = 0;
 
   el.progress.textContent = `${itemIndex + 1} / ${ITEMS.length}`;
-  el.prompt.innerHTML = `<span class="subject-badge">「${item.subject}を真面目に描きました」</span><br>生成AIに「何を描いたでしょう？可能性が高いものから順に答えて」と聞きました。`;
+  el.prompt.innerHTML = `<span class="subject-badge"><strong>${item.subject}</strong><br>を真面目に描きました</span><br>生成AIに「何を描いたでしょう？可能性が高いものから順に答えて」と聞きました。`;
   el.artwork.src = item.image;
   el.artwork.alt = `${item.subject}のイラスト`;
 
