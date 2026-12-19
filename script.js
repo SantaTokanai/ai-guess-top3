@@ -73,7 +73,6 @@ const ITEMS = [
       {
         label: "タコ（またはタコのゆるキャラ）",
         reason: "丸く膨らんだ頭に、下へ広がる線状の足、横にある波状のヒレや吸盤・墨のようなパーツがタコの特徴をよく捉えています。",
-        note: "タコとは：8本の足と柔らかい丸い頭（胴）を持つ軟体動物。日本ではデフォルメして「たこ焼き」や「タコさんウインナー」のモチーフ、あるいはとぼけた表情の愛嬌あるキャラクターとして親しまれています。",
         isCorrect: false
       },
       {
@@ -119,7 +118,6 @@ const ITEMS = [
       {
         label: "ダックスフンド（または垂れ耳の犬）",
         reason: "左右に大きく垂れた耳、胴長で短い足、そして少し困ったような眉と口元（への字口）が特徴的で、愛嬌のある犬の姿を捉えています。",
-        note: "ダックスフンドとは：ドイツ原産の犬種で、「ダックス（アナグマ）」「フンド（犬）」を意味します。巣穴に入りやすいように改良された、胴が長く足が短いユニークな体型と垂れ耳が大きな特徴です。",
         isCorrect: false
       },
       {
@@ -272,7 +270,7 @@ document.addEventListener("DOMContentLoaded", () => {
     revealedCount = 0;
 
     el.progress.textContent = `${itemIndex + 1} / ${ITEMS.length}`;
-    el.prompt.innerHTML = `<span class="subject-badge"><strong>${item.subject}</strong>を真面目に描きました</span><br>AIに「何を描いたでしょう？可能性が高いものから順に答えて」と聞きました。`;
+    el.prompt.innerHTML = `<span class="subject-badge"><strong>${item.subject}</strong>を描きました</span><br>AIに「何を描いたでしょう？可能性が高いものから順に答えて」と聞きました。`;
     el.artwork.src = item.image;
     el.artwork.alt = `${item.subject}のイラスト`;
 
