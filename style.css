@@ -234,9 +234,10 @@ body {
 }
 
 .answer-title {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
+  line-height: 1.4;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -254,8 +255,25 @@ body {
 .answer-reason {
   margin: 0;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--muted);
+}
+
+/* キャラクター・用語の補足説明 */
+.answer-note {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  background: rgba(15, 118, 110, 0.05);
+  border-radius: 0 8px 8px 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.guess-card.is-hit .answer-note {
+  border-left-color: var(--hit);
+  background: rgba(217, 119, 6, 0.08);
 }
 
 .nav-area {
