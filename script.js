@@ -3,8 +3,8 @@ const ITEMS = [
     subject: "カレーパンマン",
     image: "images/img2.jpg",
     guesses: [
-      { label: "カレーパンマン", reason: "輪郭とパーツの配置から最有力と判断しました。", isCorrect: true },
-      { label: "クラゲ・タコ系宇宙人", reason: "波打つ口元と下の線が軟体動物っぽくも見えます。", isCorrect: false },
+      { label: "カレーパンマン", reason: "輪郭とパーツの配置から的中判定！ただしあだ名は「ウネウネ口ひげクラゲ」。", isCorrect: true },
+      { label: "ウネウネ口ひげクラゲ", reason: "波打つ口元と下の線が軟体動物っぽくも見えました。", isCorrect: false },
       { label: "ヒゲを蓄えたゆるキャラ", reason: "中央の丸鼻と横の線が口ひげに見えました。", isCorrect: false }
     ]
   },
@@ -12,8 +12,8 @@ const ITEMS = [
     subject: "ドラえもん",
     image: "images/img5.jpg",
     guesses: [
-      { label: "ドラえもん", reason: "二重の顔輪郭とヒゲの記号が一致しました。", isCorrect: true },
-      { label: "着ぐるみネコ・ライオン", reason: "顔を囲む枠がフードやタテガミに見えました。", isCorrect: false },
+      { label: "ドラえもん", reason: "二重の顔輪郭とヒゲの記号が一致して的中！ただし「フードかぶりヒゲ坊や」。", isCorrect: true },
+      { label: "フードかぶりヒゲ坊や", reason: "顔を囲む枠がフードやタテガミに見えました。", isCorrect: false },
       { label: "ポン・デ・ライオン風", reason: "丸い縁取りがドーナツのようにも見えます。", isCorrect: false }
     ]
   },
@@ -21,8 +21,8 @@ const ITEMS = [
     subject: "ミッキーマウス",
     image: "images/img6.jpg",
     guesses: [
-      { label: "ミッキーマウス", reason: "大きな丸耳のシルエットが決め手でした。", isCorrect: true },
-      { label: "ドラえもん×ミッキー合体キャラ", reason: "耳はネズミなのに顔がヒゲ系に見えました。", isCorrect: false },
+      { label: "ミッキーマウス", reason: "大きな丸耳で的中！ただし中身はドラえもん寄りで「デカ耳まるヒゲくん」。", isCorrect: true },
+      { label: "デカ耳まるヒゲくん", reason: "耳はネズミなのに顔がヒゲ系に見えました。", isCorrect: false },
       { label: "ネズミ着ぐるみのネコ", reason: "被り物の奥に別の動物がいるようにも見えます。", isCorrect: false }
     ]
   },
@@ -30,36 +30,36 @@ const ITEMS = [
     subject: "しょくぱんまん",
     image: "images/img3.jpg",
     guesses: [
-      { label: "タコ（ゆるキャラ）", reason: "丸い頭と足のような線のバランスがタコ寄りでした。", isCorrect: false },
+      { label: "にこやかタコパン", reason: "最初は丸い頭と足のような線のバランスがタコ寄りでした。", isCorrect: false },
       { label: "キノコ系マスコット", reason: "傘と軸のようなシルエットに見えました。", isCorrect: false },
-      { label: "しょくぱんまん", reason: "山型食パンのフォルムから正解にたどり着きました！", isCorrect: true }
+      { label: "しょくぱんまん（3位で掠り）", reason: "山型食パンの要素を3番目でようやく拾って正解！", isCorrect: true }
     ]
   },
   {
     subject: "ガチャピン",
     image: "images/img1.jpg",
     guesses: [
-      { label: "ブードゥー人形・ガイコツ系", reason: "胴体の線や表情から、縫い目のある人形のように見えました。", isCorrect: false },
-      { label: "ジンジャーブレッドマン", reason: "ずんぐりした人型の輪郭がクッキー型に似ています。", isCorrect: false },
-      { label: "ガチャピン", reason: "見事！特徴を捉えきれていました。", isCorrect: true }
+      { label: "虚無のツギハギくん", reason: "胴体の縞模様を縫い目だと思ってしまいました。", isCorrect: false },
+      { label: "ブードゥー人形・ガイコツ系", reason: "ずんぐりした人型と表情から人形寄りに判断しました。", isCorrect: false },
+      { label: "ジンジャーブレッドマン", reason: "輪郭がクッキー型にも見えました。", isCorrect: false }
     ]
   },
   {
     subject: "スフィンクス",
     image: "images/img4.jpg",
     guesses: [
-      { label: "ダックスフンド", reason: "垂れ耳と胴長の姿勢がかなり犬っぽいです。", isCorrect: false },
-      { label: "人魚風の生き物", reason: "後ろ側の丸みが尾びれのように見えました。", isCorrect: false },
-      { label: "スフィンクス", reason: "伏せた前足と頭巾のシルエットで正解判定！", isCorrect: true }
+      { label: "困り眉ダックス魚（ぎょ）", reason: "前足と垂れ耳（頭巾）をダックスフンド＋魚と誤認しました。", isCorrect: false },
+      { label: "ダックスフンド", reason: "胴長の姿勢がかなり犬っぽく見えました。", isCorrect: false },
+      { label: "人魚風の生き物", reason: "後ろ側の丸みが尾びれのように見えました。", isCorrect: false }
     ]
   },
   {
     subject: "ミャクミャク",
     image: "images/img7.jpg",
     guesses: [
-      { label: "四つ目の宇宙人・モンスター", reason: "目玉の配置が未知の生命体っぽいです。", isCorrect: false },
-      { label: "リトルグリーンメン", reason: "上部の丸い要素がエイリアンを連想させます。", isCorrect: false },
-      { label: "ミャクミャク", reason: "複数の目玉と笑顔の特徴から正解！", isCorrect: true }
+      { label: "増殖スマイル四つ目ちゃん", reason: "複数の目玉を4つと認識してしまいました。", isCorrect: false },
+      { label: "四つ目の宇宙人・モンスター", reason: "目玉の配置が未知の生命体っぽく見えました。", isCorrect: false },
+      { label: "リトルグリーンメン", reason: "上部の丸い要素がエイリアンを連想させました。", isCorrect: false }
     ]
   }
 ];
@@ -128,6 +128,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (guess.isCorrect) {
       setCheer("🎯 見事正解！AIやったね！");
+    } else if (revealedCount === 3) {
+      const hasHit = ITEMS[itemIndex].guesses.some((g) => g.isCorrect);
+      setCheer(hasHit ? "👏 3つオープン完了！" : "😅 今回は全ハズレ…でも味がある！");
     } else {
       setCheer(CHEERS[Math.min(idx, CHEERS.length - 1)]);
     }
@@ -161,7 +164,8 @@ document.addEventListener("DOMContentLoaded", () => {
     el.revealAllBtn.disabled = true;
     el.nextBtn.disabled = false;
     el.nextBtn.textContent = itemIndex === ITEMS.length - 1 ? "最初に戻る" : "次のイラストへ →";
-    setCheer("⚡ 一気に全オープン！");
+    const hasHit = item.guesses.some((g) => g.isCorrect);
+    setCheer(hasHit ? "⚡ 一気に全オープン！" : "⚡ 全オープン（今回は誤認祭り）！");
   }
 
   function renderItem() {
@@ -169,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
     revealedCount = 0;
 
     el.progress.textContent = `${itemIndex + 1} / ${ITEMS.length}`;
-    el.prompt.innerHTML = `<span class="subject-badge"><strong>${item.subject}</strong>を真面目に描きました</span><br>生成AIに「何を描いたでしょう？可能性が高いものから順に答えて」と聞きました。`;
+    el.prompt.innerHTML = `<span class="subject-badge"><strong>${item.subject}</strong><br>を真面目に描きました</span><br>生成AIに「何を描いたでしょう？可能性が高いものから順に答えて」と聞きました。`;
     el.artwork.src = item.image;
     el.artwork.alt = `${item.subject}のイラスト`;
 
