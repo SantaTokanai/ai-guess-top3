@@ -70,139 +70,167 @@ const CHEERS = [
   "✨ ラスト1手！頼むぞAI！"
 ];
 
-let itemIndex = 0;
-let revealedCount = 0;
-
-const el = {
-  progress: document.getElementById("progress"),
-  cheerBadge: document.getElementById("cheerBadge"),
-  revealAllBtn: document.getElementById("revealAllBtn"),
-  prompt: document.getElementById("prompt"),
-  artwork: document.getElementById("artwork"),
-  blockList: document.getElementById("blockList"),
-  prevBtn: document.getElementById("prevBtn"),
-  skipNextBtn: document.getElementById("skipNextBtn"),
-  nextBtn: document.getElementById("nextBtn")
-};
-
-function setCheer(text) {
-  el.cheerBadge.textContent = text;
-  el.cheerBadge.classList.remove("pop");
-  void el.cheerBadge.offsetWidth;
-  el.cheerBadge.classList.add("pop");
+function scrollTopSafe() {
+  try {
+    window.scrollTo(0, 0);
+  } catch (_) {}
 }
 
-function renderItem() {
-  const item = ITEMS[itemIndex];
-  revealedCount = 0;
+document.addEventListener("DOMContentLoaded", () => {
+  let itemIndex = 0;
+  let revealedCount = 0;
 
-  el.progress.textContent = `${itemIndex + 1} / ${ITEMS.length}`;
-  el.prompt.innerHTML = `<span class="subject-badge"><strong>${item.subject}</strong><br>を真面目に描きました</span><br>生成AIに「何を描いたでしょう？可能性が高いものから順に答えて」と聞きました。`;
-  el.artwork.src = item.image;
-  el.artwork.alt = `${item.subject}のイラスト`;
+  const el = {
+    coverArea: document.getElementById("coverArea"),
+    gameArea: document.getElementById("gameArea"),
+    startGameBtn: document.getElementById("startGameBtn"),
+    backCoverBtn: document.getElementById("backCoverBtn"),
+    progress: document.getElementById("progress"),
+    cheerBadge: document.getElementById("cheerBadge"),
+    revealAllBtn: document.getElementById("revealAllBtn"),
+    prompt: document.getElementById("prompt"),
+    artwork: document.getElementById("artwork"),
+    blockList: document.getElementById("blockList"),
+    prevBtn: document.getElementById("prevBtn"),
+    skipNextBtn: document.getElementById("skipNextBtn"),
+    nextBtn: document.getElementById("nextBtn")
+  };
 
-  setCheer("🤖 AI待機中…タップしてめくろう");
-  el.revealAllBtn.disabled = false;
-  el.prevBtn.disabled = itemIndex === 0;
-  el.skipNextBtn.textContent = itemIndex === ITEMS.length - 1 ? "スキップして最初へ" : "スキップして次へ";
-  el.nextBtn.disabled = true;
-  el.nextBtn.textContent = itemIndex === ITEMS.length - 1 ? "最初に戻る（3つ開くと有効）" : "3つ開くと次へ";
+  function setCheer(text) {
+    el.cheerBadge.textContent = text;
+    el.cheerBadge.classList.remove("pop");
+    void el.cheerBadge.offsetWidth;
+    el.cheerBadge.classList.add("pop");
+  }
 
-  el.blockList.innerHTML = "";
+  function paintRevealedCard(btn, guess, idx) {
+    btn.classList.remove("locked", "disabled");
+    btn.classList.add("revealed");
+    if (guess.isCorrect) {
+      btn.classList.add("is-hit");
+    }
 
-  item.guesses.forEach((guess, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = idx === 0 ? "guess-card locked" : "guess-card disabled";
-    btn.dataset.index = String(idx);
     btn.innerHTML = `
       <div class="rank-label">第${idx + 1}候補</div>
-      <div class="cover-text">${idx === 0 ? "👆 タップして1つ目を開く" : "🔒 前の候補を開くとタップできます"}</div>
+      <div class="answer-title">
+        <span>${guess.label}</span>
+        ${guess.isCorrect ? '<span class="hit-tag">見事正解🎯</span>' : ""}
+      </div>
+      <p class="answer-reason">${guess.reason}</p>
     `;
-
-    btn.addEventListener("click", () => handleReveal(btn, guess, idx));
-    el.blockList.appendChild(btn);
-  });
-}
-
-function paintRevealedCard(btn, guess, idx) {
-  btn.classList.remove("locked", "disabled");
-  btn.classList.add("revealed");
-  if (guess.isCorrect) {
-    btn.classList.add("is-hit");
   }
 
-  btn.innerHTML = `
-    <div class="rank-label">第${idx + 1}候補</div>
-    <div class="answer-title">
-      <span>${guess.label}</span>
-      ${guess.isCorrect ? '<span class="hit-tag">見事正解🎯</span>' : ""}
-    </div>
-    <p class="answer-reason">${guess.reason}</p>
-  `;
-}
+  function handleReveal(btn, guess, idx) {
+    if (idx !== revealedCount) return;
 
-function handleReveal(btn, guess, idx) {
-  if (idx !== revealedCount) return;
+    revealedCount += 1;
+    paintRevealedCard(btn, guess, idx);
 
-  revealedCount += 1;
-  paintRevealedCard(btn, guess, idx);
+    if (guess.isCorrect) {
+      setCheer("🎯 見事正解！AIやったね！");
+    } else {
+      setCheer(CHEERS[Math.min(idx, CHEERS.length - 1)]);
+    }
 
-  if (guess.isCorrect) {
-    setCheer("🎯 見事正解！AIやったね！");
-  } else {
-    setCheer(CHEERS[Math.min(idx, CHEERS.length - 1)]);
+    const nextBtnCard = el.blockList.querySelector(`.guess-card[data-index="${revealedCount}"]`);
+    if (nextBtnCard) {
+      nextBtnCard.classList.remove("disabled");
+      nextBtnCard.classList.add("locked");
+      nextBtnCard.querySelector(".cover-text").textContent = `👆 タップして${revealedCount + 1}つ目を開く`;
+    }
+
+    if (revealedCount === 3) {
+      el.revealAllBtn.disabled = true;
+      el.nextBtn.disabled = false;
+      el.nextBtn.textContent = itemIndex === ITEMS.length - 1 ? "最初に戻る" : "次のイラストへ →";
+    }
   }
 
-  const nextBtnCard = el.blockList.querySelector(`.guess-card[data-index="${revealedCount}"]`);
-  if (nextBtnCard) {
-    nextBtnCard.classList.remove("disabled");
-    nextBtnCard.classList.add("locked");
-    nextBtnCard.querySelector(".cover-text").textContent = `👆 タップして${revealedCount + 1}つ目を開く`;
-  }
+  function revealAllGuesses() {
+    const item = ITEMS[itemIndex];
+    const cards = el.blockList.querySelectorAll(".guess-card");
 
-  if (revealedCount === 3) {
+    item.guesses.forEach((guess, idx) => {
+      const btn = cards[idx];
+      if (btn && idx >= revealedCount) {
+        paintRevealedCard(btn, guess, idx);
+      }
+    });
+
+    revealedCount = item.guesses.length;
     el.revealAllBtn.disabled = true;
     el.nextBtn.disabled = false;
     el.nextBtn.textContent = itemIndex === ITEMS.length - 1 ? "最初に戻る" : "次のイラストへ →";
+    setCheer("⚡ 一気に全オープン！");
   }
-}
 
-function revealAllGuesses() {
-  const item = ITEMS[itemIndex];
-  const cards = el.blockList.querySelectorAll(".guess-card");
+  function renderItem() {
+    const item = ITEMS[itemIndex];
+    revealedCount = 0;
 
-  item.guesses.forEach((guess, idx) => {
-    const btn = cards[idx];
-    if (btn && idx >= revealedCount) {
-      paintRevealedCard(btn, guess, idx);
-    }
-  });
+    el.progress.textContent = `${itemIndex + 1} / ${ITEMS.length}`;
+    el.prompt.innerHTML = `<span class="subject-badge"><strong>${item.subject}</strong><br>を真面目に描きました</span><br>生成AIに「何を描いたでしょう？可能性が高いものから順に答えて」と聞きました。`;
+    el.artwork.src = item.image;
+    el.artwork.alt = `${item.subject}のイラスト`;
 
-  revealedCount = item.guesses.length;
-  el.revealAllBtn.disabled = true;
-  el.nextBtn.disabled = false;
-  el.nextBtn.textContent = itemIndex === ITEMS.length - 1 ? "最初に戻る" : "次のイラストへ →";
-  setCheer("⚡ 一気に全オープン！");
-}
+    setCheer("🤖 AI待機中…タップしてめくろう");
+    el.revealAllBtn.disabled = false;
+    el.prevBtn.disabled = itemIndex === 0;
+    el.skipNextBtn.textContent = itemIndex === ITEMS.length - 1 ? "スキップして最初へ" : "スキップして次へ";
+    el.nextBtn.disabled = true;
+    el.nextBtn.textContent = itemIndex === ITEMS.length - 1 ? "最初に戻る（3つ開くと有効）" : "3つ開くと次へ";
 
-function goToNextItem() {
-  itemIndex = itemIndex < ITEMS.length - 1 ? itemIndex + 1 : 0;
-  renderItem();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
+    el.blockList.innerHTML = "";
 
-el.revealAllBtn.addEventListener("click", revealAllGuesses);
+    item.guesses.forEach((guess, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = idx === 0 ? "guess-card locked" : "guess-card disabled";
+      btn.dataset.index = String(idx);
+      btn.innerHTML = `
+        <div class="rank-label">第${idx + 1}候補</div>
+        <div class="cover-text">${idx === 0 ? "👆 タップして1つ目を開く" : "🔒 前の候補を開くとタップできます"}</div>
+      `;
 
-el.prevBtn.addEventListener("click", () => {
-  if (itemIndex > 0) {
-    itemIndex -= 1;
+      btn.addEventListener("click", () => handleReveal(btn, guess, idx));
+      el.blockList.appendChild(btn);
+    });
+
+    scrollTopSafe();
+  }
+
+  function showCover() {
+    el.gameArea.classList.add("hidden");
+    el.coverArea.classList.remove("hidden");
+    scrollTopSafe();
+  }
+
+  function goToNextItem() {
+    itemIndex = itemIndex < ITEMS.length - 1 ? itemIndex + 1 : 0;
     renderItem();
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
+  if (el.startGameBtn) {
+    el.startGameBtn.addEventListener("click", () => {
+      itemIndex = 0;
+      el.coverArea.classList.add("hidden");
+      el.gameArea.classList.remove("hidden");
+      renderItem();
+    });
+  }
+
+  if (el.backCoverBtn) el.backCoverBtn.addEventListener("click", showCover);
+  if (el.revealAllBtn) el.revealAllBtn.addEventListener("click", revealAllGuesses);
+
+  if (el.prevBtn) {
+    el.prevBtn.addEventListener("click", () => {
+      if (itemIndex > 0) {
+        itemIndex -= 1;
+        renderItem();
+      }
+    });
+  }
+
+  if (el.skipNextBtn) el.skipNextBtn.addEventListener("click", goToNextItem);
+  if (el.nextBtn) el.nextBtn.addEventListener("click", goToNextItem);
 });
-
-el.skipNextBtn.addEventListener("click", goToNextItem);
-el.nextBtn.addEventListener("click", goToNextItem);
-
-renderItem();
