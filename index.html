@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企画②：AIの推理めくり</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <!-- 画面上部に固定されるエリア -->
+    <header class="sticky-header">
+      <div class="meta">
+        <span id="progress">1 / 7</span>
+        <div class="meta-right">
+          <span id="cheerBadge" class="cheer-badge">🤖 AI待機中…</span>
+          <button id="revealAllBtn" type="button" class="mini-btn">全部開く</button>
+        </div>
+      </div>
+      <p id="prompt" class="prompt"></p>
+      <div class="image-box">
+        <img id="artwork" src="" alt="イラスト" />
+      </div>
+    </header>
+
+    <!-- スクロールしてめくる3つのブロック -->
+    <main class="blocks-area">
+      <div id="blockList" class="block-list"></div>
+
+      <div class="nav-area">
+        <button id="prevBtn" type="button" class="secondary-btn">前へ</button>
+        <button id="skipNextBtn" type="button" class="ghost-btn">スキップして次へ</button>
+        <button id="nextBtn" type="button" class="primary-btn" disabled>
+          3つ開くと次へ
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

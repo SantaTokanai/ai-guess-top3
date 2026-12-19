@@ -1,0 +1,254 @@
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --ink: #1b1f24;
+  --muted: #57606a;
+  --accent: #0f766e;
+  --hit: #d97706;
+  --hit-bg: #fffbeb;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+
+.page {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* 常に画面上部に残るヘッダー */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(244, 245, 247, 0.96);
+  backdrop-filter: blur(8px);
+  padding: 12px 0 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.meta-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cheer-badge {
+  background: #e6fffa;
+  color: var(--accent);
+  border: 1px solid #99f6e4;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+  transition: transform 0.25s ease;
+}
+
+.cheer-badge.pop {
+  transform: scale(1.08);
+}
+
+.mini-btn {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mini-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mini-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.prompt {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+/* 「●●を真面目に描きました」の強調枠 */
+.subject-badge {
+  display: inline-block;
+  background: #f0fdfa;
+  color: #0f766e;
+  border: 2px solid #14b8a6;
+  border-radius: 10px;
+  padding: 2px 10px;
+  margin: 0 0 6px;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.image-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.image-box img {
+  max-width: 100%;
+  max-height: 190px;
+  object-fit: contain;
+}
+
+.blocks-area {
+  margin-top: 18px;
+}
+
+.block-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.guess-card {
+  width: 100%;
+  text-align: left;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.guess-card.locked:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.08);
+}
+
+.guess-card.disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.guess-card.revealed {
+  cursor: default;
+  animation: flipReveal 0.38s ease;
+}
+
+.guess-card.is-hit {
+  border-color: var(--hit);
+  background: var(--hit-bg);
+}
+
+@keyframes flipReveal {
+  0% { opacity: 0.3; transform: scale(0.96) rotateX(18deg); }
+  100% { opacity: 1; transform: scale(1) rotateX(0deg); }
+}
+
+.rank-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.cover-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.answer-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hit-tag {
+  background: var(--hit);
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.answer-reason {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.nav-area {
+  margin-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button.secondary-btn,
+button.ghost-btn,
+button.primary-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+  flex: 1 1 160px;
+}
+
+.secondary-btn {
+  background: #e2e8f0;
+  color: var(--ink);
+}
+
+.ghost-btn {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid #cbd5e1;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
