@@ -3,7 +3,7 @@ const ITEMS = [
     subject: "カレーパンマン",
     image: "images/img2.jpg",
     guesses: [
-      { label: "カレーパンマン", reason: "輪郭とパーツの配置から的中判定！ただしあだ名は「ウネウネ口ひげクラゲ」。", isCorrect: true },
+      { label: "カレーパンマン", reason: "輪郭とパーツの配置から的中判定！。", isCorrect: true },
       { label: "ウネウネ口ひげクラゲ", reason: "波打つ口元と下の線が軟体動物っぽくも見えました。", isCorrect: false },
       { label: "ヒゲを蓄えたゆるキャラ", reason: "中央の丸鼻と横の線が口ひげに見えました。", isCorrect: false }
     ]
@@ -12,7 +12,7 @@ const ITEMS = [
     subject: "ドラえもん",
     image: "images/img5.jpg",
     guesses: [
-      { label: "ドラえもん", reason: "二重の顔輪郭とヒゲの記号が一致して的中！ただし「フードかぶりヒゲ坊や」。", isCorrect: true },
+      { label: "ドラえもん", reason: "二重の顔輪郭とヒゲの記号が一致して的中！", isCorrect: true },
       { label: "フードかぶりヒゲ坊や", reason: "顔を囲む枠がフードやタテガミに見えました。", isCorrect: false },
       { label: "ポン・デ・ライオン風", reason: "丸い縁取りがドーナツのようにも見えます。", isCorrect: false }
     ]
@@ -21,7 +21,7 @@ const ITEMS = [
     subject: "ミッキーマウス",
     image: "images/img6.jpg",
     guesses: [
-      { label: "ミッキーマウス", reason: "大きな丸耳で的中！ただし中身はドラえもん寄りで「デカ耳まるヒゲくん」。", isCorrect: true },
+      { label: "ミッキーマウス", reason: "大きな丸耳で的中！", isCorrect: true },
       { label: "デカ耳まるヒゲくん", reason: "耳はネズミなのに顔がヒゲ系に見えました。", isCorrect: false },
       { label: "ネズミ着ぐるみのネコ", reason: "被り物の奥に別の動物がいるようにも見えます。", isCorrect: false }
     ]
@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
     revealedCount = 0;
 
     el.progress.textContent = `${itemIndex + 1} / ${ITEMS.length}`;
-    el.prompt.innerHTML = `<span class="subject-badge"><strong>${item.subject}</strong><br>を真面目に描きました</span><br>生成AIに「何を描いたでしょう？可能性が高いものから順に答えて」と聞きました。`;
+    el.prompt.innerHTML = `<span class="subject-badge"><strong>${item.subject}</strong>を真面目に描きました</span><br>生成AIに「何を描いたでしょう？可能性が高いものから順に答えて」と聞きました。`;
     el.artwork.src = item.image;
     el.artwork.alt = `${item.subject}のイラスト`;
 
